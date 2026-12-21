@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "e2e": "playwright test"
+    "test": "vitest run && npm run test:share",
+    "e2e": "playwright test",
+    "test:share": "node --experimental-strip-types --test tests/copy-excursion-link.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

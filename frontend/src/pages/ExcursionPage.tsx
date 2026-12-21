@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { addToCompare, isCompared, useCompareIds } from "../features/comparison/store";
 import { api, ApiError } from "../shared/api";
+import { copyExcursionLink } from "../shared/copyExcursionLink";
 import { formatDate, formatDuration, formatPrice, formatTime } from "../shared/formatters";
 import type { Contacts, ExcursionCard } from "../shared/types";
 import { useAsync } from "../shared/useAsync";
@@ -131,9 +132,12 @@ export default function ExcursionPage() {
   const compareIds = useCompareIds();
   const compared = isCompared(excursionId);
   const [unavailable, setUnavailable] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "success" | "error">("idle");
   const backSearch = searchParams.toString() ? `/?${searchParams.toString()}` : "/";
 
   const { state, reload } = useAsync(() => api.excursion(excursionId), String(excursionId));
+
+  useEffect(() => setShareStatus("idle"), [excursionId]);
 
   useEffect(() => {
     if (Number.isInteger(excursionId)) {
@@ -186,6 +190,16 @@ export default function ExcursionPage() {
   const card = state.data;
   const { before, after } = splitDescription(card.description);
 
+  async function shareExcursion() {
+    setShareStatus("idle");
+    try {
+      await copyExcursionLink(card.id, window.location.origin, navigator.clipboard);
+      setShareStatus("success");
+    } catch {
+      setShareStatus("error");
+    }
+  }
+
   return (
     <div className="page">
       <Header compareCount={compareIds.length} />
@@ -234,13 +248,24 @@ export default function ExcursionPage() {
           ))}
         </ol>
 
-        <button
-          className="btn btn--secondary"
-          onClick={() => addToCompare(card.id)}
-          disabled={compared}
-        >
-          {compared ? "В сравнении" : "Добавить к сравнению"}
-        </button>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <button
+            className="btn btn--secondary"
+            onClick={() => addToCompare(card.id)}
+            disabled={compared}
+          >
+            {compared ? "В сравнении" : "Добавить к сравнению"}
+          </button>
+          <button type="button" className="btn btn--secondary" onClick={shareExcursion}>
+            Скопировать ссылку
+          </button>
+        </div>
+        {shareStatus === "success" ? (
+          <p role="status" className="small" style={{ marginBottom: 0 }}>Ссылка скопирована</p>
+        ) : null}
+        {shareStatus === "error" ? (
+          <p role="alert" className="small" style={{ marginBottom: 0 }}>Не удалось скопировать ссылку</p>
+        ) : null}
       </section>
 
       <section className="card" style={{ marginBottom: 16 }}>
