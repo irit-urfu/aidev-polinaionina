@@ -38,9 +38,19 @@
   },
   {
     "step": "D",
-    "status": "in_progress",
+    "status": "done",
     "evidence": "review.md",
     "command": "git diff da742c2..45c2d9f --stat && git diff da742c2..45c2d9f -- backend/app/api/admin_session.py backend/app/core/errors.py backend/app/core/rate_limit.py backend/tests/conftest.py",
     "sha": "45c2d9f"
+  },
+  {
+    "step": "E",
+    "status": "done",
+    "evidence": "green-run.txt",
+    "command": "pytest -q && ruff check . && mypy app",
+    "cwd": "backend",
+    "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+    "exit_code": 0,
+    "sha": "39c2db2"
   }
 ]
