@@ -1,0 +1,17 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "recorded_by": "orchestrator",
+      "command": "pytest -q tests/api/test_admin_session_api.py",
+      "cwd": "backend",
+      "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+      "exit_code": 1,
+      "sha": "TBD",
+      "output": "lab/lab12/red-run.txt",
+      "failed_test": "tests/api/test_admin_session_api.py::test_rate_limit_blocks_after_ten_requests_per_minute",
+      "reason": "API ещё не возвращает 429 rate_limited"
+    }
+  ],
+  "green": []
+}

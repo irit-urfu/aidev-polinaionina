@@ -1,0 +1,18 @@
+[
+  {
+    "step": "0",
+    "status": "done",
+    "evidence": "impact.json",
+    "command": "git log --oneline -1",
+    "exit_code": 0,
+    "sha": "288bb4b"
+  },
+  {
+    "step": "A",
+    "status": "done",
+    "evidence": "feature.md",
+    "command": "cat docs/api.md docs/architecture.md docs/testing.md",
+    "exit_code": 0,
+    "sha": "288bb4b"
+  }
+]

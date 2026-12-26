@@ -1,0 +1,26 @@
+[
+  {
+    "id": "TC-A17",
+    "source": "Добавить rate limiting на POST /api/v1/admin/session",
+    "criterion": "Если с одного IP за минуту приходит более 5 запросов на вход, сервер возвращает 429 rate_limited с текстом «Слишком много попыток входа. Попробуйте позже». 6 запросов подряд: 1–5-й → 401 invalid_credentials, 6-й → 429 rate_limited.",
+    "result": ""
+  },
+  {
+    "id": "NFR-SEC-01",
+    "source": "Счётчики хранить in-memory, без миграций БД",
+    "criterion": "Реализовано ограничение частоты запросов на вход администратора без влияния на другие маршруты и без изменений схемы БД",
+    "result": ""
+  },
+  {
+    "id": "CONTRACT-01",
+    "source": "Не менять контракты api.md и data-model.md",
+    "criterion": "Файлы docs/api.md и docs/data-model.md не изменены; реализация использует уже задокументированный код 429 rate_limited",
+    "result": ""
+  },
+  {
+    "id": "TEST-01",
+    "source": "Покрыть поведение тестом TC-A17 в backend/tests/api/test_admin_session_api.py",
+    "criterion": "В backend/tests/api/test_admin_session_api.py добавлен тест, который до реализации падает, а после проходит",
+    "result": ""
+  }
+]

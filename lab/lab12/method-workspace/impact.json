@@ -1,0 +1,63 @@
+{
+  "method_version": "0.6.0",
+  "method_commit": "b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72",
+  "feature": "rate limiting на POST /api/v1/admin/session",
+  "route": "change",
+  "placement": "open",
+  "files": [
+    "backend/app/core/rate_limit.py",
+    "backend/app/api/admin_session.py",
+    "backend/app/core/errors.py",
+    "backend/tests/api/test_admin_session_api.py",
+    "docs/testing.md",
+    "lab/lab12/feature.md",
+    "lab/lab12/sync.md"
+  ],
+  "answers": [
+    {
+      "question": "1",
+      "answer": "no",
+      "evidence": "Фича — дополнение к существующему сценарию входа администратора (product.md С-5.1–С-5.2). Новой роли или самостоятельного сценария не появляется."
+    },
+    {
+      "question": "2",
+      "answer": "yes",
+      "evidence": "Администратор при частых попытках входа видит новый ответ 429 rate_limited (api.md §6.2). Ранее сервер возвращал только 401/423/400."
+    },
+    {
+      "question": "3",
+      "answer": "no",
+      "evidence": "Не затрагиваются сроки сессии (ФТ-29), блокировка после 5 неверных паролей (ФТ-1), права ролей и финансовые расчёты."
+    },
+    {
+      "question": "4",
+      "answer": "yes",
+      "evidence": "API начинает фактически возвращать 429 rate_limited для POST /admin/session. Код уже задокументирован в api.md §6.2, но не реализован."
+    },
+    {
+      "question": "5",
+      "answer": "yes",
+      "evidence": "Добавляется in-memory хранение IP-адресов запросов и счётчиков попыток входа. IP не является персональными данными гостя в контексте MVP, но требует ограничения размера хранилища."
+    },
+    {
+      "question": "6",
+      "answer": "yes",
+      "evidence": "Слишком жёсткий лимит может заблокировать legitimate администратору доступ к админ-контуру. Выбран лимит 10 запросов в минуту — выше блокировки ФТ-1 (5 неверных паролей), чтобы не перекрывать существующий сценарий."
+    },
+    {
+      "question": "7",
+      "answer": "yes",
+      "evidence": "На каждый запрос входа добавляется проверка счётчика в памяти; увеличивается потребление памяти пропорционально числу активных IP."
+    },
+    {
+      "question": "8",
+      "answer": "no",
+      "evidence": "Реализация in-memory, без новых зависимостей, миграций БД и изменений инфраструктуры."
+    }
+  ],
+  "notes": [
+    "Маршрут: change.md (да только на 2–8).",
+    "Дополнительные слои: безопасность, НФТ, API.",
+    "Режим размещения: open — рабочие артефакты в lab/lab12/method-workspace."
+  ]
+}

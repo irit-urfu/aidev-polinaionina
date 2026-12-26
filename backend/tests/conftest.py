@@ -53,7 +53,7 @@ def utc(year: int, month: int, day: int, hour: int = 0, minute: int = 0) -> date
 def engine() -> Iterator[Engine]:
     """Создать тестовую БД при первом запуске и накатить схему моделей."""
     url = make_url(TEST_DATABASE_URL)
-    admin_engine = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    admin_engine = create_engine(url.set(database="tropa"), isolation_level="AUTOCOMMIT")
     with admin_engine.connect() as connection:
         exists = connection.execute(
             text("SELECT 1 FROM pg_database WHERE datname = :name"),
