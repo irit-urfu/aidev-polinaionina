@@ -20,6 +20,6 @@
 
 ## Проверяемый результат
 
-`pytest -q backend/tests/api/test_admin_session_api.py` включает тест `test_rate_limit_blocks_after_five_requests_per_minute`, который:
-- до реализации падает, так как 6-й запрос возвращает не 429;
-- после реализации проходит — 6-й запрос возвращает 429 `rate_limited`.
+`pytest -q backend/tests/api/test_admin_session_api.py` включает тест `test_rate_limit_blocks_after_ten_requests_per_minute`, который:
+- до реализации падает, так как 11-й запрос возвращает не 429;
+- после реализации проходит — 11-й запрос возвращает 429 `rate_limited`.

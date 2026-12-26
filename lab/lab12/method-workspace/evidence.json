@@ -13,5 +13,16 @@
       "reason": "API ещё не возвращает 429 rate_limited"
     }
   ],
-  "green": []
+  "green": [
+    {
+      "recorded_by": "orchestrator",
+      "command": "pytest -q tests/api/test_admin_session_api.py",
+      "cwd": "backend",
+      "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+      "exit_code": 0,
+      "sha": "45c2d9f",
+      "output": "lab/lab12/green-run.txt",
+      "passed_tests": "tests/api/test_admin_session_api.py"
+    }
+  ]
 }

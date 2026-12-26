@@ -6,7 +6,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections import deque
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 MAX_REQUESTS_PER_MINUTE = 10
@@ -16,8 +17,8 @@ MAX_IPS = 10_000
 
 @dataclass
 class _Window:
-    start: datetime
-    count: int = 0
+    timestamps: deque[datetime] = field(default_factory=deque)
+    last_seen: datetime | None = None
 
 
 class RateLimiter:
@@ -55,11 +56,12 @@ class RateLimiter:
         """Вернуть True, если запрос с `client_ip` в пределах лимита."""
         self._cleanup(now)
         bucket = self._buckets.get(client_ip)
-        if bucket is None or now - bucket.start >= self.window:
-            self._buckets[client_ip] = _Window(start=now, count=1)
-            return True
-        if bucket.count < self.max_requests:
-            bucket.count += 1
+        if bucket is None:
+            bucket = _Window()
+            self._buckets[client_ip] = bucket
+        if len(bucket.timestamps) < self.max_requests:
+            bucket.timestamps.append(now)
+            bucket.last_seen = now
             return True
         return False
 
@@ -69,10 +71,20 @@ class RateLimiter:
 
     def _cleanup(self, now: datetime) -> None:
         cutoff = now - self.window
-        expired = [ip for ip, bucket in self._buckets.items() if bucket.start < cutoff]
+        expired: list[str] = []
+        for ip, bucket in self._buckets.items():
+            while bucket.timestamps and bucket.timestamps[0] < cutoff:
+                bucket.timestamps.popleft()
+            if not bucket.timestamps:
+                expired.append(ip)
+            elif bucket.last_seen is not None and bucket.last_seen < cutoff:
+                bucket.last_seen = bucket.timestamps[-1] if bucket.timestamps else None
         for ip in expired:
             del self._buckets[ip]
         if len(self._buckets) > self.max_ips:
-            sorted_ips = sorted(self._buckets, key=lambda ip: self._buckets[ip].start)
+            sorted_ips = sorted(
+                self._buckets,
+                key=lambda ip: self._buckets[ip].last_seen or datetime.min,
+            )
             for ip in sorted_ips[: len(self._buckets) - self.max_ips]:
                 del self._buckets[ip]
