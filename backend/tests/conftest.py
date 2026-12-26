@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 
 import pytest
 from app.core.clock import get_now
+from app.core.rate_limit import RateLimiter
 from app.core.security import hash_password
 from app.db.models import (
     AdminUser,
@@ -53,7 +54,7 @@ def utc(year: int, month: int, day: int, hour: int = 0, minute: int = 0) -> date
 def engine() -> Iterator[Engine]:
     """Создать тестовую БД при первом запуске и накатить схему моделей."""
     url = make_url(TEST_DATABASE_URL)
-    admin_engine = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    admin_engine = create_engine(url.set(database="tropa"), isolation_level="AUTOCOMMIT")
     with admin_engine.connect() as connection:
         exists = connection.execute(
             text("SELECT 1 FROM pg_database WHERE datname = :name"),
@@ -83,6 +84,12 @@ def db_session(engine: Engine) -> Iterator[Session]:
         finally:
             session.close()
             transaction.rollback()
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limiter() -> None:
+    """Сбросить in-memory rate limiting перед каждым тестом."""
+    RateLimiter(name="admin_login").clear()
 
 
 @pytest.fixture()

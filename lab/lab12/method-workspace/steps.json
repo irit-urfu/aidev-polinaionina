@@ -1,0 +1,56 @@
+[
+  {
+    "step": "0",
+    "status": "done",
+    "evidence": "impact.json",
+    "command": "git log --oneline -1",
+    "exit_code": 0,
+    "sha": "288bb4b"
+  },
+  {
+    "step": "A",
+    "status": "done",
+    "evidence": "feature.md",
+    "command": "cat docs/api.md docs/architecture.md docs/testing.md",
+    "exit_code": 0,
+    "sha": "288bb4b"
+  },
+  {
+    "step": "B",
+    "status": "done",
+    "evidence": "red-run.txt",
+    "command": "pytest -q tests/api/test_admin_session_api.py",
+    "cwd": "backend",
+    "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+    "exit_code": 1,
+    "sha": "da742c2",
+    "failed_test": "tests/api/test_admin_session_api.py::test_rate_limit_blocks_after_ten_requests_per_minute"
+  },
+  {
+    "step": "C",
+    "status": "done",
+    "evidence": "green-run.txt",
+    "command": "pytest -q tests/api/test_admin_session_api.py",
+    "cwd": "backend",
+    "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+    "exit_code": 0,
+    "sha": "45c2d9f"
+  },
+  {
+    "step": "D",
+    "status": "done",
+    "evidence": "review.md",
+    "command": "git diff da742c2..45c2d9f --stat && git diff da742c2..45c2d9f -- backend/app/api/admin_session.py backend/app/core/errors.py backend/app/core/rate_limit.py backend/tests/conftest.py",
+    "sha": "45c2d9f"
+  },
+  {
+    "step": "E",
+    "status": "done",
+    "evidence": "green-run.txt",
+    "command": "pytest -q && ruff check . && mypy app",
+    "cwd": "backend",
+    "env": {"TEST_DATABASE_URL": "postgresql+psycopg://tropa:change_me@localhost:5433/tropa_test"},
+    "exit_code": 0,
+    "sha": "39c2db2"
+  }
+]

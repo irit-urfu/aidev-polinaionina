@@ -164,6 +164,26 @@ def test_login_unknown_email(db_session):
     assert resp.json()["error"]["code"] == "invalid_credentials"
 
 
+def test_rate_limit_blocks_after_ten_requests_per_minute(db_session):
+    """TC-A17: более 10 запросов входа в минуту с одного IP → 429 rate_limited."""
+    client = _client(db_session, FIXED_NOW)
+    for _ in range(10):
+        resp = client.post(
+            "/api/v1/admin/session",
+            json={"email": "missing@demo.ru", "password": "wrong"},
+        )
+        assert resp.status_code == 401
+        assert resp.json()["error"]["code"] == "invalid_credentials"
+
+    resp = client.post(
+        "/api/v1/admin/session",
+        json={"email": "missing@demo.ru", "password": "wrong"},
+    )
+    assert resp.status_code == 429
+    assert resp.json()["error"]["code"] == "rate_limited"
+    assert "Слишком много попыток входа" in resp.json()["error"]["message"]
+
+
 @pytest.mark.parametrize(
     "method, path",
     [

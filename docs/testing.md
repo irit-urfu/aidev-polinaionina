@@ -253,6 +253,7 @@ set "TEST_DATABASE_URL=postgresql+psycopg://tropa:<локальный парол
 | TC-A14 | НФТ-2 | security | — | Поиск по логам/stdout тестов | строка открытого пароля отсутствует |
 | TC-A15 | ФТ-29 | api | — | `POST /admin/session` с пустым email или паролем | `400 validation_failed`, поле `email`/`password` |
 | TC-A16 | ФТ-29 | api | — | `POST /admin/session` с несуществующим email | `401 invalid_credentials` (не `404`) |
+| TC-A17 | НФТ-2 / безопасность | api | — | 11 запросов `POST /admin/session` с неверным паролем в течение одной минуты | 1–10-й → `401 invalid_credentials`; 11-й → `429 rate_limited`, «Слишком много попыток входа, попробуйте позже» |
 
 ### 7.4. Соответствие требованиям
 
@@ -260,7 +261,7 @@ set "TEST_DATABASE_URL=postgresql+psycopg://tropa:<локальный парол
 |---|---|
 | ФТ-1 | TC-A06…TC-A09 |
 | ФТ-29 | TC-A01…TC-A05, TC-A15, TC-A16 |
-| НФТ-2 | TC-A12…TC-A14 |
+| НФТ-2 | TC-A12…TC-A14, TC-A17 |
 | НФТ-3 | TC-A10, TC-A11 |
 
 ### 7.5. Что не проверяется в рамках этого эпика

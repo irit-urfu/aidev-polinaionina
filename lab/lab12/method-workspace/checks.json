@@ -1,0 +1,53 @@
+{
+  "task": "method-workspace",
+  "stage": "after-a",
+  "attempt": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "request",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "work_mode",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "impact",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "steps",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "sensitive",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "agents",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "conflicts",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    }
+  ],
+  "instruments": {
+    "sensitive": "patterns"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "files": {
+    "__init__.py": "c93b8d634a0f92cad81cb4106b1ccab1a3380a1f3be2015ada8cfde556bc692b",
+    "api/__init__.py": "c92341ed390b1f5319dc14523cf548f1a4d3fa75024d3a11742f8d5cc41cef99",
+    "api/test_admin_audit_api.py": "dc218ddbf26984b9da7e044196874c2b1a2e5e3e2b32a45801708b3f9d974262",
+    "api/test_admin_catalog_api.py": "b9bc0f7689c7e2dbab7e9b60a0c8720bbc52e3e49efe27e5a81e226f589210e9",
+    "api/test_admin_excursion_api.py": "3ca5135d77a60b2d4b97a674800cd74fd8ec2998122910a2349ad9ab1dad84bc",
+    "api/test_admin_protection.py": "244d078c94b4df071469b13f9df0883a233eac665fa29636d0e6c99f2688ec8e",
+    "api/test_admin_session_api.py": "636b505aeca3c511dadbcfa8ac07fa5ed015b6a56fd21b6b3205dc7a26e99845",
+    "api/test_compare_api.py": "668e79242dafc426a2642c197be95ee2d584428e6a6dd909a9bd224155493bb8",
+    "api/test_events_api.py": "9a0bfe60745879333bb9ea7cf3388673ca09f08c3b27c2966c0df4f085c8696a",
+    "api/test_excursion_card.py": "44566cb4118b9489cf369f31e8bc06fea5853a6c316abd89d8b40f9a64f5fac9",
+    "api/test_geo_api.py": "e9be5f97f12a564743d0a33180d7e23df3cbbc5f750c63eadf0c0c6f63eb648f",
+    "api/test_search_api.py": "8f89bd7fbadb5b9af4161cfa5632874d3756874e9708fa805787b6be22a80b1a",
+    "conftest.py": "8294ef29cc6c56c88dc983ae8faff7ab1bdaf859b333ff5b2144ce161184a5d2",
+    "helpers.py": "93e7e86e1ab92418b1ece8545d01e77566e14b3fd5233b178898575290817bae",
+    "test_migration.py": "56c13f740560bbed3812f3b81b7a749a4cdfafd76e78da3e4b0e32dcbbb8b013",
+    "test_smoke.py": "876654f85cf072f25d66f6b57dcff6c5fee7f61d89f0f19ee8244d283c16e859",
+    "unit/__init__.py": "1b2927065134b7505654abe87cb66a1635ffecfe7d60a006026d126a86bf9f6f",
+    "unit/test_admin_models.py": "2670e7085bddf085d12232f7a9c6501ec65fbe2b4ed6a2b990078065c1dd1968",
+    "unit/test_admin_session_rules.py": "537cb1ffe6d6aa06c909e9baf974cbd36f64a2c75fa8e0c212a22fad12e1bf9c",
+    "unit/test_compare_rules.py": "78df88abf50ae3baf23d82a5cff4583455e0b884c406a37d373c625f3e274279",
+    "unit/test_excursion_rules.py": "3ac3461ef6e86fd329f2a0781232cdf91973dc82f69ce13e4322ed3ebcebb146",
+    "unit/test_rating.py": "f84d7156726f516ab21b7377cfb464e945b3d4f3b7bb0fe450bcf4cb4670a122",
+    "unit/test_search_rules.py": "54900de587eb3b0fecf00cdace02dd811093bdb64ed2a07c350aa70fed4a3250"
+  },
+  "version": 1
+}

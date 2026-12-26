@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Cookie, Depends, Response
+from fastapi import APIRouter, Cookie, Depends, Request, Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -20,11 +20,15 @@ from app.core.errors import (
     FieldError,
     InvalidCredentialsError,
     LockedError,
+    RateLimitedError,
 )
+from app.core.rate_limit import RateLimiter
 from app.db.models import AdminUser
 from app.db.repositories import admin_session as repository
 from app.db.session import get_session
 from app.domain.admin_session import Authenticator, SessionPolicy
+
+_login_limiter = RateLimiter(name="admin_login")
 
 router = APIRouter(prefix="/admin")
 
@@ -43,12 +47,17 @@ class _AdminOut(BaseModel):
 
 @router.post("/session", response_model=_AdminOut)
 def login(
+    request: Request,
     body: _LoginIn,
     response: Response,
     session: SessionDep,
     now: NowDep,
 ) -> dict[str, object]:
     """Вход администратора по email/паролю."""
+    client_ip = request.client.host if request.client else "unknown"
+    if not _login_limiter.is_allowed(client_ip, now):
+        raise RateLimitedError()
+
     if not body.email:
         raise DomainValidationError([FieldError("email", GENERIC_MESSAGE)])
     if not body.password:
