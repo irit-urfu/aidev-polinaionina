@@ -88,3 +88,11 @@ class PublicationBlockedError(ApiError):
     status_code: int = 409
     code: str = "publication_blocked"
     message: str = "Публикация невозможна: заполните обязательные поля"
+
+
+class RateLimitedError(ApiError):
+    """Слишком много запросов (api.md §0, §6.2)."""
+
+    status_code: int = 429
+    code: str = "rate_limited"
+    message: str = "Слишком много попыток входа, попробуйте позже"
